@@ -1,4 +1,5 @@
 # Práctica de Inteligencia Artificial
+Grupo PE102
 ## 1. Análisis de sentimientos
 
 Para este apartado se utilizaron los modelos **SaBERT-Spanish-Sentiment-Analysis**, para clasificar los textos como positivos o negativos; **bert-base-multilingual-uncased-sentiment**, para asignarles una puntuación de una a cinco estrellas; y **opus-mt-es-en**, para traducirlos del español al inglés.
@@ -44,4 +45,28 @@ Puntuación en inglés: 4 stars | score=0.500841
 Análisis de sentimientos terminado correctamente.
 ```
 
+---
 
+## 2. Detección de objetos en imágenes
+
+Para este apartado se utilizó el modelo preentrenado **DETR (facebook/detr-resnet-50)** con una nueva imagen obtenida del repositorio de PyTorch Hub. Se estableció un umbral de confianza de **0,7** y se dibujaron sobre la imagen las etiquetas y cajas delimitadoras obtenidas.
+
+### Comentario de los resultados
+
+El modelo detectó un único objeto, etiquetado como **dog** (perro), con una confianza de **0,898682**. Al revisar visualmente la imagen anotada, se comprobó que la caja delimitadora se ajusta correctamente al animal, por lo que la detección es adecuada. El valor *score* indica la confianza del modelo en la etiqueta asignada, no una garantía de que el resultado sea correcto.
+
+### Log de ejecución
+
+```text
+========================================
+2. DETECCIÓN DE OBJETOS EN IMÁGENES
+========================================
+Modelo: facebook/detr-resnet-50
+Imagen: https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg
+Resolución: 1546x1213
+Umbral de confianza: 0.7
+Número de detecciones: 1
+Detección 1: dog | score=0.898682 | caja=[xmin=159.00, ymin=36.00, xmax=1458.00, ymax=1153.00]
+Imagen anotada: (./dog_output.png)
+Detección de objetos terminada correctamente.
+```
