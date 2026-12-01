@@ -124,4 +124,4 @@ Resolución: 1920x1200
 Leyenda generada: a man is flying through the air while holding onto a yellow parasol
 Generación de leyenda terminada correctamente.
 ```
-![delfinsaliendodelagua](./delfin saliendo del agua.jpg)
+![delfinsaliendodelagua](./delfin_agua.png)
