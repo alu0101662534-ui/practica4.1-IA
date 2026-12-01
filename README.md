@@ -70,3 +70,4 @@ Detección 1: dog | score=0.898682 | caja=[xmin=159.00, ymin=36.00, xmax=1458.00
 Imagen anotada: (./dog_output.png)
 Detección de objetos terminada correctamente.
 ```
+![Imagen de perro output](./dog_output.png)
