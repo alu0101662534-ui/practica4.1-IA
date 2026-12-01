@@ -97,3 +97,30 @@ Texto reconocido: Artificial Intelligence
 Reconocimiento de texto manuscrito terminado correctamente.
 ```
 ![manuscrito](./manuscrito.png)
+---
+
+## 4. Generación de leyendas a partir de imágenes
+
+Para este apartado se utilizó el modelo preentrenado **nlpconnect/vit-gpt2-image-captioning**, que combina un codificador visual ViT con un decodificador GPT-2 para generar automáticamente una descripción textual de una imagen. Se utilizó una nueva fotografía de un delfín saliendo del agua y la ejecución se realizó en CPU.
+
+### Comentario de los resultados
+
+El modelo generó la leyenda ** "a man is flying through the air while holding onto a yellow parasol" **, que puede traducirse como "un hombre vuela por el aire mientras se sujeta a un parasol amarillo". Aunque la ejecución finalizó correctamente, la descripción no se corresponde con el contenido de la fotografía: no identifica al delfín ni al agua e introduce una persona y un parasol que no forman parte de la escena.
+
+Este resultado muestra que una leyenda gramaticalmente comprensible no garantiza una interpretación visual correcta. Los modelos preentrenados pueden generar descripciones erróneas para determinadas imágenes, por lo que es necesario contrastar siempre sus salidas con el contenido real.
+
+### Extracto del log de ejecución
+
+```text
+Device set to use cpu
+
+========================================
+4. GENERACIÓN DE LEYENDAS DE IMÁGENES
+========================================
+Modelo: nlpconnect/vit-gpt2-image-captioning
+Imagen proporcionada: delfin saliendo del agua.jpg
+Resolución: 1920x1200
+Leyenda generada: a man is flying through the air while holding onto a yellow parasol
+Generación de leyenda terminada correctamente.
+```
+![delfin saliendo del agua](./delfin saliendo del agua.jpg)
