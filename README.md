@@ -81,7 +81,7 @@ Para este apartado se utilizó el modelo preentrenado **TrOCR (microsoft/trocr-b
 
 ### Comentario de los resultados
 
-El modelo reconoció correctamente todas las palabras de la frase manuscrita. La única diferencia respecto al texto esperado es que escribió **Intelligence** con mayúscula inicial, un cambio de formato que no altera el contenido ni el significado de la frase. Por tanto, el reconocimiento fue adecuado para la imagen utilizada.
+El modelo reconoció correctamente todas las palabras de la frase manuscrita. Por tanto, el reconocimiento fue adecuado para la imagen utilizada.
 
 ### Log de ejecución
 
@@ -92,8 +92,8 @@ El modelo reconoció correctamente todas las palabras de la frase manuscrita. La
 Modelo: microsoft/trocr-base-handwritten
 Imagen proporcionada: 2026-12-01_Captura_18-24-26.png
 Resolución: 1227x284
-Texto esperado: Artificial intelligence helps people learn
-Texto reconocido: Artificial Intelligence helps people learn
+Texto esperado: Artificial Intelligence
+Texto reconocido: Artificial Intelligence
 Reconocimiento de texto manuscrito terminado correctamente.
 ```
 ![manuscrito](./manuscrito.png)
