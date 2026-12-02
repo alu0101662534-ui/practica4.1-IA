@@ -125,3 +125,33 @@ Leyenda generada: a man is flying through the air while holding onto a yellow pa
 Generación de leyenda terminada correctamente.
 ```
 ![delfinsaliendodelagua](./delfin_agua.png)
+
+## 5. Generación de imágenes a partir de texto
+
+Para este apartado se utilizó el modelo preentrenado **Stable Diffusion**, mediante su implementación en **KerasCV**, para generar una imagen a partir de una descripción textual. Se empleó el prompt "a red fox walking through a snowy forest, photorealistic", que puede traducirse como "un zorro rojo caminando por un bosque nevado, fotorrealista". Se generó una única imagen con una resolución de 512 x 512 píxeles, utilizando 25 pasos de generación y una semilla fija de 42.
+
+### Comentario de los resultados
+
+El modelo generó una imagen coherente con el contenido del prompt. En primer plano aparece un zorro rojo desplazándose sobre la nieve, mientras que en el fondo se distinguen troncos de árboles desenfocados y partículas que sugieren la presencia de una nevada. La iluminación, los colores y la profundidad de campo contribuyen a obtener una apariencia próxima al estilo fotorrealista solicitado.
+
+Por tanto, la salida representa correctamente los elementos principales de la descripción: el zorro rojo, el bosque y el entorno nevado. A diferencia de lo ocurrido en el apartado de generación de leyendas, en este caso no se observa una discrepancia significativa entre la entrada proporcionada y el resultado obtenido.
+
+El proceso de generación duró 1275.06 segundos, aproximadamente 21 minutos y 15 segundos. Aunque el tiempo de ejecución fue elevado, el proceso finalizó correctamente y permitió guardar la imagen generada. Este resultado pone de manifiesto el coste computacional de los modelos de difusión, cuyo tiempo de inferencia puede variar según el hardware disponible, el número de pasos y la configuración utilizada. Además, el uso de una semilla fija facilita la repetición del experimento bajo las mismas condiciones.
+
+### Extracto del log de ejecución
+
+```text
+========================================
+GENERACIÓN DE IMÁGENES A PARTIR DE TEXTO
+========================================
+Modelo: Stable Diffusion mediante KerasCV
+Prompt: a red fox walking through a snowy forest, photorealistic
+Imágenes generadas: 1
+Resolución: 512x512
+Pasos de generación: 25
+Semilla: 42
+Tiempo de generación: 1275.06 segundos
+Archivo guardado: /content/imagen_generada_zorro.png
+Generación de imagen terminada correctamente.
+```
+![zorro](./zorro_en_la_nieve.png)
