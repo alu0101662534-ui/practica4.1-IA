@@ -1,5 +1,7 @@
 # Práctica de Inteligencia Artificial
 Grupo PE102
+Enlace al Google Colab parte 1: [Enlace](https://colab.research.google.com/drive/1zmUiySZb4YghGo57zFiZUMSGJh3ToWHU?usp=sharing)
+Enlace al Google Colab parte 2: [Enlace]()
 ## 1. Análisis de sentimientos
 
 Para este apartado se utilizaron los modelos **SaBERT-Spanish-Sentiment-Analysis**, para clasificar los textos como positivos o negativos; **bert-base-multilingual-uncased-sentiment**, para asignarles una puntuación de una a cinco estrellas; y **opus-mt-es-en**, para traducirlos del español al inglés.
