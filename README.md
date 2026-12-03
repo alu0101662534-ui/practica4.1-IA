@@ -1,7 +1,7 @@
 # Práctica de Inteligencia Artificial
-Grupo PE102
+Grupo PE102  
 Enlace al Google Colab parte 1: [Enlace](https://colab.research.google.com/drive/1zmUiySZb4YghGo57zFiZUMSGJh3ToWHU?usp=sharing)  
-Enlace al Goolge Colab parte 2(Texto a Texto con LLM): [Enlace](https://colab.research.google.com/drive/1b1YEkkbwiU8je0iRtqvON-gXLxC0h3eA?usp=sharing)
+Enlace al Google Colab parte 2(Texto a Texto con LLM): [Enlace](https://colab.research.google.com/drive/1b1YEkkbwiU8je0iRtqvON-gXLxC0h3eA?usp=sharing)
 ## 1. Análisis de sentimientos
 
 Para este apartado se utilizaron los modelos **SaBERT-Spanish-Sentiment-Analysis**, para clasificar los textos como positivos o negativos; **bert-base-multilingual-uncased-sentiment**, para asignarles una puntuación de una a cinco estrellas; y **opus-mt-es-en**, para traducirlos del español al inglés.
@@ -101,32 +101,29 @@ Reconocimiento de texto manuscrito terminado correctamente.
 ![manuscrito](./manuscrito.png)
 ---
 ---
-
-## 4. Generación de leyendas a partir de imágenes
-
-Para este apartado se utilizó el modelo preentrenado **nlpconnect/vit-gpt2-image-captioning**, que combina un codificador visual ViT con un decodificador GPT-2 para generar automáticamente una descripción textual de una imagen. Se utilizó una nueva fotografía de un delfín saliendo del agua y la ejecución se realizó en CPU.
+## 4. Generación de leyenda a partir de imagen
+Para este apartado se utilizó el modelo preentrenado nlpconnect/vit-gpt2-image-captioning, que combina un codificador visual ViT con un decodificador GPT-2 para generar automáticamente una descripción textual de una imagen. Tal como exige el enunciado, se utilizó la misma imagen del perro empleada en el apartado de detección de objetos. La ejecución se realizó en CPU y la leyenda se generó mediante beam search con cuatro haces.
 
 ### Comentario de los resultados
+El modelo generó la leyenda "a white dog standing in a grassy field", que puede traducirse como "un perro blanco de pie en un campo de hierba".
 
-El modelo generó la leyenda "a man is flying through the air while holding onto a yellow parasol", que puede traducirse como "un hombre vuela por el aire mientras se sujeta a un parasol amarillo". Aunque la ejecución finalizó correctamente, la descripción no se corresponde con el contenido de la fotografía: no identifica al delfín ni al agua e introduce una persona y un parasol que no forman parte de la escena.
+La descripción identifica correctamente al perro como elemento principal y lo sitúa en un entorno con hierba, por lo que el resultado es coherente con la imagen analizada. La leyenda es breve, gramaticalmente comprensible y no introduce elementos ajenos a la escena.
 
-Este resultado muestra que una leyenda gramaticalmente comprensible no garantiza una interpretación visual correcta. Los modelos preentrenados pueden generar descripciones erróneas para determinadas imágenes, por lo que es necesario contrastar siempre sus salidas con el contenido real.
+Este apartado también permite apreciar la diferencia entre la detección de objetos y la generación de leyendas. Mientras que DETR devuelve una categoría, una puntuación de confianza y una caja delimitadora que localiza al animal, el modelo de generación de leyendas produce una descripción global de la escena, sin indicar coordenadas ni puntuaciones asociadas a los objetos. En este caso, ambos modelos proporcionan resultados coherentes entre sí: DETR detecta un perro y el generador de leyendas lo describe dentro de su entorno.
 
 ### Extracto del log de ejecución
-
 ```text
-Device set to use cpu
-
 ========================================
 4. GENERACIÓN DE LEYENDAS DE IMÁGENES
 ========================================
 Modelo: nlpconnect/vit-gpt2-image-captioning
-Imagen proporcionada: delfin saliendo del agua.jpg
-Resolución: 1920x1200
-Leyenda generada: a man is flying through the air while holding onto a yellow parasol
+Imagen: https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg
+Resolución: 1546x1213
+Dispositivo: CPU
+Método de generación: beam search, num_beams=4
+Leyenda generada: a white dog standing in a grassy field
 Generación de leyenda terminada correctamente.
 ```
-![delfinsaliendodelagua](./delfin_agua.png)
 
 ## 5. Generación de imágenes a partir de texto
 
